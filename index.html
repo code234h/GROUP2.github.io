@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GROUP 2 RESESCHERS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .game-card {
+            transform-style: preserve-3d;
+            transition: all 0.5s ease;
+        }
+        .game-card.flipped {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            backface-visibility: hidden;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        @media (max-width: 640px) {
+            .game-container {
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <header class="bg-purple-700 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">GROUP 2 RESESCHERS</h1>
+            <p class="text-indigo-100">Mathematics Learning Game</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- Game Selection Screen -->
+        <div id="game-selection" class="max-w-4xl mx-auto text-center">
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h2 class="text-2xl font-bold text-indigo-700 mb-4">Choose Your Challenge</h2>
+                <p class="text-gray-700 mb-6">
+                    Test your knowledge of algebraic special products. Each level focuses on different identities:
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="level-card bg-green-50 border border-green-200 rounded-lg p-4 cursor-pointer hover:shadow-md transition-all" onclick="startGame('easy')">
+                        <div class="bg-green-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-3">
+                            <span class="text-3xl">✓</span>
+                        </div>
+                        <h3 class="font-bold text-green-700 text-xl mb-2">Easy</h3>
+                        <p class="text-gray-600 text-sm">Perfect Square Trinomials<br>Basic identities<br>Single variable</p>
+                    </div>
+                    
+                    <div class="level-card bg-yellow-50 border border-yellow-200 rounded-lg p-4 cursor-pointer hover:shadow-md transition-all" onclick="startGame('medium')">
+                        <div class="bg-yellow-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-3">
+                            <span class="text-3xl">⇆</span>
+                        </div>
+                        <h3 class="font-bold text-yellow-700 text-xl mb-2">Medium</h3>
+                        <p class="text-gray-600 text-sm">Difference of Squares<br>Multiple variables<br>Negative coefficients</p>
+                    </div>
+                    
+                    <div class="level-card bg-red-50 border border-red-200 rounded-lg p-4 cursor-pointer hover:shadow-md transition-all" onclick="startGame('hard')">
+                        <div class="bg-red-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-3">
+                            <span class="text-3xl">☆</span>
+                        </div>
+                        <h3 class="font-bold text-red-700 text-xl mb-2">Hard</h3>
+                        <p class="text-gray-600 text-sm">Sum/Difference of Cubes<br>Complex coefficients<br>Multiple steps</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-indigo-700 mb-4">Mathematical Identities</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="game-card bg-white border border-gray-200 rounded-lg p-4 cursor-pointer h-48 relative" onclick="flipCard(this)">
+                        <div class="card-face absolute w-full h-full flex flex-col items-center justify-center p-4">
+                            <h3 class="font-bold text-lg mb-2">(x + y)²</h3>
+                            <p class="text-gray-600">Click to see expansion</p>
+                        </div>
+                        <div class="card-back card-face absolute w-full h-full flex items-center justify-center p-4 bg-indigo-50 text-indigo-800">
+                            <p class="text-center">= a² + 2ab + b²</p>
+                        </div>
+                    </div>
+                    
+                    <div class="game-card bg-white border border-gray-200 rounded-lg p-4 cursor-pointer h-48 relative" onclick="flipCard(this)">
+                        <div class="card-face absolute w-full h-full flex flex-col items-center justify-center p-4">
+                            <h3 class="font-bold text-lg mb-2">(a - b)²</h3>
+                            <p class="text-gray-600">Click to reveal identity</p>
+                        </div>
+                        <div class="card-back card-face absolute w-full h-full flex items-center justify-center p-4 bg-indigo-50 text-indigo-800">
+                            <p class="text-center">= a² - 2ab + b²</p>
+                        </div>
+                    </div>
+                    
+                    <div class="game-card bg-white border border-gray-200 rounded-lg p-4 cursor-pointer h-48 relative" onclick="flipCard(this)">
+                        <div class="card-face absolute w-full h-full flex flex-col items-center justify-center p-4">
+                            <h3 class="font-bold text-lg mb-2">(a + b)(a - b)</h3>
+                            <p class="text-gray-600">Click to reveal identity</p>
+                        </div>
+                        <div class="card-back card-face absolute w-full h-full flex items-center justify-center p-4 bg-indigo-50 text-indigo-800">
+                            <p class="text-center">= a² - b²</p>
+                        </div>
+                    </div>
+                    
+                    <div class="game-card bg-white border border-gray-200 rounded-lg p-4 cursor-pointer h-48 relative" onclick="flipCard(this)">
+                        <div class="card-face absolute w-full h-full flex flex-col items-center justify-center p-4">
+                            <h3 class="font-bold text-lg mb-2">(a + b)³</h3>
+                            <p class="text-gray-600">Click to reveal identity</p>
+                        </div>
+                        <div class="card-back card-face absolute w-full h-full flex items-center justify-center p-4 bg-indigo-50 text-indigo-800">
+                            <p class="text-center">= a³ + 3a²b + 3ab² + b³</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Play Screen (hidden initially) -->
+        <div id="game-play" class="hidden max-w-3xl mx-auto">
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 id="level-display" class="text-xl font-bold"></h2>
+                    <div class="flex items-center">
+                        <span id="score" class="text-lg font-bold mr-2">0</span>
+                        <span class="text-gray-500">points</span>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-100 rounded-full h-4 mb-6">
+                    <div id="progress-bar" class="progress-bar bg-indigo-500 h-4 rounded-full w-0"></div>
+                </div>
+                
+                <div class="question-container bg-indigo-50 rounded-lg p-6 mb-6 text-center">
+                    <p id="question" class="text-xl font-mono mb-4"></p>
+                    <div id="answer-input" class="flex flex-wrap justify-center gap-2 mb-4"></div>
+                    <button id="check-btn" class="bg-indigo-600 text-white px-6 py-2 rounded-full hover:bg-indigo-700 transition">Check Answer</button>
+                </div>
+                
+                <div id="feedback" class="hidden bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-center mb-4"></div>
+                
+                <div class="flex justify-between items-center">
+                    <button id="hint-btn" class="text-indigo-600 hover:text-indigo-800 transition">
+                        <span>💡 Get Hint</span>
+                    </button>
+                    <button id="next-btn" class="bg-indigo-600 text-white px-6 py-2 rounded-full hover:bg-indigo-700 transition hidden">
+                        Next Question
+                    </button>
+                </div>
+            </div>
+            
+            <div class="time-attack-mode hidden bg-white rounded-xl shadow-lg p-6 mb-6">
+                <h3 class="text-lg font-bold mb-2">Time Attack Mode!</h3>
+                <p class="text-gray-600 mb-4">Answer quickly to earn bonus points!</p>
+                <div class="timer-container bg-gray-100 rounded-full h-8 mb-6">
+                    <div id="timer-bar" class="progress-bar bg-green-500 h-8 rounded-full w-full"></div>
+                </div>
+            </div>
+            
+            <button id="quit-btn" class="bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition">
+                Quit Game
+            </button>
+        </div>
+        
+        <!-- Game Over Screen (hidden initially) -->
+        <div id="game-over" class="hidden max-w-2xl mx-auto text-center">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-6">
+                <h2 class="text-2xl font-bold text-indigo-700 mb-2">Game Over!</h2>
+                <p id="final-score" class="text-4xl font-bold mb-4">0</p>
+                <p id="performance-comment" class="text-gray-600 mb-6"></p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h3 class="font-bold text-blue-700 mb-2">Correct Answers</h3>
+                        <p id="correct-count" class="text-2xl">0</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h3 class="font-bold text-green-700 mb-2">Accuracy</h3>
+                        <p id="accuracy" class="text-2xl">0%</p>
+                    </div>
+                </div>
+                
+                <button onclick="resetGame()" class="bg-indigo-600 text-white px-6 py-3 rounded-full hover:bg-indigo-700 transition mr-3">
+                    Play Again
+                </button>
+                <button onclick="showSelection()" class="bg-gray-200 text-gray-700 px-6 py-3 rounded-full hover:bg-gray-300 transition">
+                    Choose Another Level
+                </button>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-bold text-indigo-700 mb-4">Algebra Identities Summary</h3>
+                <div class="space-y-4">
+                    <div class="identity-card bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold">Perfect Square Trinomials:</h4>
+                        <p class="font-mono">(a + b)² = a² + 2ab + b²</p>
+                        <p class="font-mono">(a - b)² = a² - 2ab + b²</p>
+                    </div>
+                    <div class="identity-card bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold">Difference of Squares:</h4>
+                        <p class="font-mono">(a + b)(a - b) = a² - b²</p>
+                    </div>
+                    <div class="identity-card bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold">Sum/Difference of Cubes:</h4>
+                        <p class="font-mono">a³ + b³ = (a + b)(a² - ab + b²)</p>
+                        <p class="font-mono">a³ - b³ = (a - b)(a² + ab + b²)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-indigo-800 text-indigo-100 py-6">
+        <div class="container mx-auto px-4 text-center">
+            <p>GROUP 2 RESESCHERS</p>
+            <p class="text-sm mt-2">Mathematics Learning Platform</p>
+        </div>
+    </footer>
+
+    <script>
+        // Game state variables
+        let currentLevel = '';
+        let currentQuestion = {};
+        let score = 0;
+        let correctAnswers = 0;
+        let wrongAnswers = 0;
+        let questionCount = 0;
+        let questionsAnswered = 0;
+        let timer = null;
+        let timeLeft = 0;
+        const MAX_QUESTIONS = 10;
+        const TIME_ATTACK_DURATION = 15000; // 15 seconds
+
+        // Question banks
+        const questions = {
+            easy: [
+                {
+                    question: "Expand (x + 2)²",
+                    answer: "x² + 4x + 4",
+                    hints: [
+                        "Use the perfect square formula: (a + b)² = a² + 2ab + b²",
+                        "Here, a = x and b = 2",
+                        "x² + 2(x)(2) + 2²"
+                    ]
+                },
+                {
+                    question: "Expand (3 - y)²",
+                    answer: "9 - 6y + y²",
+                    hints: [
+                        "Use the perfect square formula: (a - b)² = a² - 2ab + b²",
+                        "Here, a = 3 and b = y",
+                        "3² - 2(3)(y) + y²"
+                    ]
+                },
+                {
+                    question: "Multiply (x + 5)(x - 5)",
+                    answer: "x² - 25",
+                    hints: [
+                        "This is difference of squares: (a + b)(a - b) = a² - b²",
+                        "Here, a = x and b = 5",
+                        "x² - 5²"
+                    ]
+                },
+                {
+                    question: "Expand (2x + 1)²",
+                    answer: "4x² + 4x + 1",
+                    hints: [
+                        "Use the perfect square formula: (a + b)² = a² + 2ab + b²",
+                        "Here, a = 2x and b = 1",
+                        "(2x)² + 2(2x)(1) + 1²"
+                    ]
+                },
+                {
+                    question: "Expand (5 + x)²",
+                    answer: "25 + 10x + x²",
+                    hints: [
+                        "Use (a + b)² = a² + 2ab + b²",
+                        "Here a=5, b=x",
+                        "5² + 2·5·x + x²"
+                    ]
+                }
+            ],
+            medium: [
+                {
+                    question: "Expand (2x + 3y)(2x - 3y)",
+                    answer: "4x² - 9y²",
+                    hints: [
+                        "This is difference of squares: (a + b)(a - b) = a² - b²",
+                        "Here, a = 2x and b = 3y",
+                        "(2x)² - (3y)²"
+                    ]
+                },
+                {
+                    question: "Expand (4 - a)(4 + a)",
+                    answer: "16 - a²",
+                    hints: [
+                        "This is difference of squares: (a + b)(a - b) = a² - b²",
+                        "Here, a = 4 and b = a",
+                        "4² - a²"
+                    ]
+                },
+                {
+                    question: "Multiply (3x + 2y)²",
+                    answer: "9x² + 12xy + 4y²",
+                    hints: [
+                        "Use the perfect square formula: (a + b)² = a² + 2ab + b²",
+                        "Here, a = 3x and b = 2y",
+                        "(3x)² + 2(3x)(2y) + (2y)²"
+                    ]
+                },
+                {
+                    question: "Multiply (x - 7)(x + 7)",
+                    answer: "x² - 49",
+                    hints: [
+                        "This is difference of squares: (a + b)(a - b) = a² - b²",
+                        "Here, a = x and b = 7",
+                        "x² - 7²"
+                    ]
+                }
+            ],
+            hard: [
+                {
+                    question: "Expand (x + 2)³",
+                    answer: "x³ + 6x² + 12x + 8",
+                    hints: [
+                        "Use the cube formula: (a + b)³ = a³ + 3a²b + 3ab² + b³",
+                        "Here, a = x and b = 2",
+                        "x³ + 3(x)²(2) + 3(x)(2)² + 2³"
+                    ]
+                },
+                {
+                    question: "Factor x³ - 8",
+                    answer: "(x - 2)(x² + 2x + 4)",
+                    hints: [
+                        "This is difference of cubes: a³ - b³ = (a - b)(a² + ab + b²)",
+                        "Here, a = x and b = 2",
+                        "x³ - 2³ = (x - 2)(x² + x*2 + 2²)"
+                    ]
+                },
+                {
+                    question: "Factor 27x³ + 64y³",
+                    answer: "(3x + 4y)(9x² - 12xy + 16y²)",
+                    hints: [
+                        "This is sum of cubes: a³ + b³ = (a + b)(a² - ab + b²)",
+                        "Here, a = 3x and b = 4y",
+                        "since 27x³ = (3x)³ and 64y³ = (4y)³"
+                    ]
+                },
+                {
+                    question: "Multiply (2x + y + 3)²",
+                    answer: "4x² + y² + 9 + 4xy + 12x + 6y",
+                    hints: [
+                        "Use the formula for (a + b + c)² = a² + b² + c² + 2ab + 2ac + 2bc",
+                        "Here, a = 2x, b = y, c = 3",
+                        "(2x)² + y² + 3² + 2(2x)(y) + 2(2x)(3) + 2(y)(3)"
+                    ]
+                }
+            ]
+        };
+
+        // DOM elements
+        const gameSelection = document.getElementById('game-selection');
+        const gamePlay = document.getElementById('game-play');
+        const gameOver = document.getElementById('game-over');
+        const levelDisplay = document.getElementById('level-display');
+        const scoreDisplay = document.getElementById('score');
+        const progressBar = document.getElementById('progress-bar');
+        const questionDisplay = document.getElementById('question');
+        const answerInput = document.getElementById('answer-input');
+        const checkBtn = document.getElementById('check-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const feedback = document.getElementById('feedback');
+        const hintBtn = document.getElementById('hint-btn');
+        const quitBtn = document.getElementById('quit-btn');
+        const finalScore = document.getElementById('final-score');
+        const correctCount = document.getElementById('correct-count');
+        const accuracyDisplay = document.getElementById('accuracy');
+        const performanceComment = document.getElementById('performance-comment');
+        const timeAttackMode = document.querySelector('.time-attack-mode');
+        const timerBar = document.getElementById('timer-bar');
+
+        // Initialize the game
+        function startGame(level) {
+            currentLevel = level;
+            score = 0;
+            correctAnswers = 0;
+            wrongAnswers = 0;
+            questionCount = Math.min(questions[level].length, MAX_QUESTIONS);
+            questionsAnswered = 0;
+            
+            gameSelection.classList.add('hidden');
+            gamePlay.classList.remove('hidden');
+            gameOver.classList.add('hidden');
+            
+            updateLevelDisplay(level);
+            updateScore();
+            updateProgressBar();
+            loadQuestion();
+            
+            // Trigger animation
+            gamePlay.style.animation = 'fadeIn 0.5s';
+        }
+
+        function updateLevelDisplay(level) {
+            let levelName = '';
+            switch(level) {
+                case 'easy': levelName = 'Easy Level'; break;
+                case 'medium': levelName = 'Medium Level'; break;
+                case 'hard': levelName = 'Hard Level'; break;
+            }
+            levelDisplay.textContent = levelName;
+        }
+
+        function updateScore() {
+            scoreDisplay.textContent = score;
+        }
+
+        function updateProgressBar() {
+            const percentage = (questionsAnswered / questionCount) * 100;
+            progressBar.style.width = `${percentage}%`;
+        }
+
+        function loadQuestion() {
+            // Reset UI state
+            feedback.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            answerInput.innerHTML = '';
+            checkBtn.classList.remove('hidden');
+            
+            // Get random question that hasn't been asked yet
+            currentQuestion = questions[currentLevel][Math.floor(Math.random() * questions[currentLevel].length)];
+            questionDisplay.textContent = currentQuestion.question;
+            
+            // Create input boxes for each term (simplified for demo)
+            const answerParts = currentQuestion.answer.split(/\s*\+\s*|\s*\-\s*/g);
+            answerParts.forEach((part, index) => {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'border border-gray-300 rounded px-3 py-2 w-24 text-center';
+                input.placeholder = 'term ' + (index + 1);
+                answerInput.appendChild(input);
+                
+                // Add operator if not first term
+                if (index > 0) {
+                    const operatorSpan = document.createElement('span');
+                    operatorSpan.className = 'self-center text-lg';
+                    operatorSpan.textContent = currentQuestion.answer.includes('+') ? '+' : '-';
+                    answerInput.insertBefore(operatorSpan, input);
+                }
+            });
+        }
+
+        function checkAnswer() {
+            // Simplified answer checking - in a real app would need better parsing
+            const inputs = answerInput.querySelectorAll('input');
+            let userAnswer = '';
+            
+            inputs.forEach((input, index) => {
+                if (index > 0) {
+                    userAnswer += currentQuestion.answer.includes('+') ? ' + ' : ' - ';
+                }
+                userAnswer += input.value;
+            });
+            
+            // Normalize answers for comparison
+            const normalizedUserAnswer = userAnswer.replace(/\s+/g, '');
+            const normalizedCorrectAnswer = currentQuestion.answer.replace(/\s+/g, '');
+            
+            if (normalizedUserAnswer === normalizedCorrectAnswer) {
+                correctAnswers++;
+                score += (currentLevel === 'easy') ? 10 : 
+                         (currentLevel === 'medium') ? 20 : 30;
+                feedback.textContent = 'Correct! Well done!';
+                feedback.className = 'bg-green-50 border border-green-200 rounded-lg p-4 text-center mb-4';
+                feedback.classList.remove('hidden');
+                
+                // Time attack bonus
+                if (timeLeft > 0) {
+                    const bonus = Math.floor(50 * (timeLeft / TIME_ATTACK_DURATION));
+                    score += bonus;
+                    feedback.textContent += ` Time Attack Bonus: +${bonus} points!`;
+                }
+            } else {
+                wrongAnswers++;
+                feedback.textContent = `Oops! The correct answer is: ${currentQuestion.answer}`;
+                feedback.className = 'bg-red-50 border border-red-200 rounded-lg p-4 text-center mb-4';
+                feedback.classList.remove('hidden');
+            }
+            
+            checkBtn.classList.add('hidden');
+            nextBtn.classList.remove('hidden');
+            updateScore();
+            questionsAnswered++;
+            updateProgressBar();
+            
+            // End game if all questions answered
+            if (questionsAnswered >= questionCount) {
+                setTimeout(endGame, 1500);
+            }
+        }
+
+        function nextQuestion() {
+            clearInterval(timer);
+            loadQuestion();
+        }
+
+        function showHint() {
+            if (currentQuestion.hints && currentQuestion.hints.length > 0) {
+                const randomHint = currentQuestion.hints[Math.floor(Math.random() * currentQuestion.hints.length)];
+                feedback.textContent = `Hint: ${randomHint}`;
+                feedback.className = 'bg-blue-50 border border-blue-200 rounded-lg p-4 text-center mb-4';
+                feedback.classList.remove('hidden');
+                
+                // Penalty for using hints
+                score = Math.max(0, score - 5);
+                updateScore();
+            }
+        }
+
+        function endGame() {
+            gamePlay.classList.add('hidden');
+            gameOver.classList.remove('hidden');
+            
+            finalScore.textContent = score;
+            correctCount.textContent = correctAnswers;
+            const accuracy = Math.round((correctAnswers / questionCount) * 100);
+            accuracyDisplay.textContent = `${accuracy}%`;
+            
+            // Performance comment
+            if (accuracy >= 90) {
+                performanceComment.textContent = "Excellent work! You've mastered these identities!";
+            } else if (accuracy >= 70) {
+                performanceComment.textContent = "Good job! Keep practicing to improve!";
+            } else {
+                performanceComment.textContent = "Keep trying! Review the identities and practice more.";
+            }
+            
+            // Trigger animation
+            gameOver.style.animation = 'fadeIn 0.5s';
+        }
+
+        function resetGame() {
+            startGame(currentLevel);
+        }
+
+        function showSelection() {
+            gamePlay.classList.add('hidden');
+            gameOver.classList.add('hidden');
+            gameSelection.classList.remove('hidden');
+            
+            // Trigger animation
+            gameSelection.style.animation = 'fadeIn 0.5s';
+        }
+
+        function flipCard(card) {
+            card.classList.toggle('flipped');
+        }
+
+        function startTimeAttack() {
+            timeAttackMode.classList.remove('hidden');
+            timeLeft = TIME_ATTACK_DURATION;
+            
+            timer = setInterval(() => {
+                timeLeft -= 100;
+                const percentage = (timeLeft / TIME_ATTACK_DURATION) * 100;
+                timerBar.style.width = `${percentage}%`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    timerBar.style.width = '0%';
+                    timeAttackMode.classList.add('hidden');
+                }
+            }, 100);
+        }
+
+        // Event listeners
+        checkBtn.addEventListener('click', checkAnswer);
+        nextBtn.addEventListener('click', nextQuestion);
+        hintBtn.addEventListener('click', showHint);
+        quitBtn.addEventListener('click', showSelection);
+        
+        // Start with a flipped card for visual appeal
+        document.addEventListener('DOMContentLoaded', () => {
+            const firstCard = document.querySelector('.game-card');
+            if (firstCard) {
+                setTimeout(() => {
+                    firstCard.classList.add('flipped');
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
